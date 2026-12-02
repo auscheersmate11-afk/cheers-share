@@ -7,7 +7,7 @@ const data = html.slice(html.indexOf('var SECTIONS = ['), html.indexOf('var AFTE
 const ctx = {}; vm.createContext(ctx); vm.runInContext(data + ';this.SECTIONS=SECTIONS;this.PRESETS=PRESETS;', ctx);
 const { SECTIONS, PRESETS } = ctx;
 const turns = [];
-SECTIONS.forEach(S => { (S.turns || []).forEach(t => turns.push(t)); (S.sets || []).forEach(st => st.turns.forEach(t => turns.push(t))); });
+SECTIONS.forEach(S => { (S.turns || []).forEach(t => turns.push(t)); (S.sets || []).forEach(st => { st.turns.forEach(t => turns.push(t)); if (st.eu) { st.eu.turns.forEach(t => turns.push(t)); } }); });
 function textFor(en, P) {
   return en.replace(/\{\{(#?)([a-z0-9_]+)\|([^}]*)\}\}/g, (m, b, id, ex) => ' ' + ((P && P.v[id]) || ex) + ' ').replace(/\s+/g, ' ').trim();
 }
@@ -33,24 +33,27 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   let n = 0;
   for (const [h, c] of clips) {
     if (have.has(h) && fs.existsSync(path.join(outDir, h + '.bin'))) { continue; }
-    let res, tries = 0;
+    let res, tries = 0, part = null, bad = 0;
     while (true) {
       res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
         method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY },
-        body: JSON.stringify({ contents: [{ parts: [{ text: STYLE[c.who] + '\n' + c.text }] }],
+        body: JSON.stringify({ contents: [{ parts: [{ text: process.env.PLAIN ? c.text : STYLE[c.who] + '\n' + c.text }] }],
           generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE[c.who] } } } } })
       });
       if (res.status === 429 || res.status >= 500) { if (++tries > 6) { break; } const w = 15000 * tries; console.log('retry', res.status, 'wait', w); await sleep(w); continue; }
-      break;
+      if (res.ok) { const j = await res.json(); part = j.candidates?.[0]?.content?.parts?.find(p => p.inlineData); if (part) { break; } console.log('NOAUDIO', JSON.stringify(j).slice(0, 200)); }
+      else if (res.status === 400) { console.log('FAIL400', (await res.text()).slice(0, 200)); }
+      else { break; }
+      if (++bad > 3) { break; }
+      await sleep(3000);
     }
-    if (!res.ok) { console.log('FAIL', res.status, (await res.text()).slice(0, 400)); break; }
-    const j = await res.json();
-    const part = j.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-    if (!part) { console.log('NOAUDIO', JSON.stringify(j).slice(0, 300)); continue; }
+    if (!part) { if (res.status === 429 || res.status >= 500 || res.status === 403 || res.status === 401) { console.log('STOP', res.status); break; } console.log('SKIP', h); continue; }
     const pcm = Buffer.from(part.inlineData.data, 'base64');
     const tmp = path.join(require('os').tmpdir(), h);
     fs.writeFileSync(tmp + '.pcm', pcm);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', tmp + '.pcm', '-b:a', '64k', tmp + '.mp3']);
+    const mt = part.inlineData.mimeType || '', rate = (mt.match(/rate=(\d+)/) || [0, '24000'])[1];
+    const inArgs = /wav/i.test(mt) ? ['-i', tmp + '.pcm'] : ['-f', 's16le', '-ar', rate, '-ac', '1', '-i', tmp + '.pcm'];
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inArgs, '-ac', '1', '-b:a', '64k', tmp + '.mp3']);
     const mp3 = fs.readFileSync(tmp + '.mp3');
     const iv = crypto.randomBytes(12);
     const ci = crypto.createCipheriv('aes-256-gcm', pageKey, iv);
