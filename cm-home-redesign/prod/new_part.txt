@@ -1,0 +1,288 @@
+<style id="cmh-css">
+:root{}
+.cmh{--navy:#142d4e;--navy-deep:#0e2039;--yellow:#f2c94c;--yellow2:#f7db83;--mist:#eef6fb;--line:#cfe3ef;--cyan:#0097d4;--cyan-ink:#0a7fb5;--ink:#142d4e;--muted:#5c6b84;--faint:#8a97ab;--jp:"Noto Sans JP",-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--en:"Manrope","Noto Sans JP",sans-serif;--w:1120px;--lift:0 4px 6px -1px rgba(20,45,78,.10),0 2px 4px -2px rgba(20,45,78,.10);--lift-h:0 20px 25px -5px rgba(20,45,78,.14),0 8px 10px -6px rgba(20,45,78,.10);font-family:var(--jp);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
+.cmh *,.cmh *::before,.cmh *::after{box-sizing:border-box}
+.cmh a{color:inherit;text-decoration:none}
+.cmh h2,.cmh h3,.cmh p{margin:0}
+.cmh h2,.cmh h3{line-height:1.35;text-wrap:balance;letter-spacing:normal}
+.cmh img{display:block;max-width:100%}
+.cmh .h-wrap{max-width:var(--w);margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.cmh dl,.cmh dd,.cmh ul{margin:0}
+.cmh ul{padding:0}
+.cmh .h-news{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cmh .h-news .bcard{display:block;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 18px 38px -22px rgba(20,45,78,.35),0 2px 6px -2px rgba(20,45,78,.1);border:1px solid rgba(20,45,78,.06);transition:box-shadow .2s,transform .2s;color:var(--ink)}
+.cmh .h-news .bcard:hover{box-shadow:var(--lift-h);transform:translateY(-3px)}
+.cmh .h-news .bcard .ph{margin:0;aspect-ratio:16/9;overflow:hidden;background:var(--mist)}
+.cmh .h-news .bcard .ph img{width:100%;height:100%;object-fit:cover}
+.cmh .h-news .bcard .bd{padding:20px 22px 24px}
+.cmh .h-news .bcard .meta{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--faint);font-family:var(--en);font-weight:700}
+.cmh .h-news .bcard .cat{font-family:var(--jp);color:var(--cyan-ink);font-weight:700}
+.cmh .h-news .bcard .cat::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-right:6px;vertical-align:1px}
+.cmh .h-news .bcard h3{font-size:15px;font-weight:700;line-height:1.7;margin-top:10px;color:var(--ink)}
+@media (max-width:860px){.cmh .h-news{grid-template-columns:1fr}.cmh .h-news .bcard{display:grid;grid-template-columns:150px 1fr}.cmh .h-news .bcard .ph{aspect-ratio:auto;height:100%}.cmh .h-news .bcard .bd{padding:14px 16px}}
+@media (max-width:480px){.cmh .h-news .bcard{grid-template-columns:110px 1fr}.cmh .h-news .bcard h3{font-size:14px}}
+.cmh .h-igwrap #sb_instagram{padding:0!important;width:100%!important}
+.cmh .h-igwrap #sb_instagram #sbi_images{display:grid!important;grid-template-columns:repeat(6,1fr);gap:10px;padding:0!important;float:none!important}
+.cmh .h-igwrap #sb_instagram .sbi_item{width:auto!important;padding:0!important;margin:0!important;float:none!important}
+.cmh .h-igwrap #sb_instagram .sbi_item:nth-child(n+7){display:none!important}
+.cmh .h-igwrap #sb_instagram .sbi_photo_wrap{border-radius:10px;overflow:hidden}
+.cmh .h-igwrap #sb_instagram .sbi_photo{display:block;aspect-ratio:1;overflow:hidden}
+.cmh .h-igwrap #sb_instagram .sbi_photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.cmh .h-igwrap #sb_instagram #sbi_load,.cmh .h-igwrap #sb_instagram .sb_instagram_header,.cmh .h-igwrap #sb_instagram .sbi_follow_btn{display:none!important}
+@media(max-width:760px){.cmh .h-igwrap #sb_instagram #sbi_images{grid-template-columns:repeat(3,1fr)}}
+.cmh .h-hd+.h-news{margin-top:0}
+.cmh .h-hd{margin-bottom:40px}
+.cmh .h-hd h2{position:relative;font-size:clamp(26px,3.2vw,34px);font-weight:900;padding-left:30px;letter-spacing:.03em}
+.cmh .h-hd h2::before{content:"";position:absolute;left:0;top:.68em;width:18px;height:4px;background:var(--yellow)}
+.cmh .h-hd .h-en{display:block;font-family:var(--en);font-weight:800;font-size:14px;letter-spacing:.14em;color:var(--cyan-ink);padding-left:30px;margin-top:2px}
+.cmh .h-hd p{margin-top:16px;color:var(--muted);max-width:40em}
+.cmh .h-hd.h-c{text-align:center}
+.cmh .h-hd.h-c h2{padding-left:0}
+.cmh .h-hd.h-c h2::before{display:none}
+.cmh .h-hd.h-c h2::after{content:"";display:block;width:40px;height:4px;background:var(--yellow);margin:14px auto 0}
+.cmh .h-hd.h-c p{margin-inline:auto}
+.cmh section.h-s{padding:88px 0}
+.cmh .h-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 28px;border-radius:999px;border:2px solid var(--navy);font-weight:900;font-size:15px;line-height:1.9;text-align:center;transition:transform .15s,box-shadow .15s}
+.cmh .h-b:hover{transform:translateY(-2px)}
+.cmh .h-b-y{background:var(--yellow);color:var(--navy);box-shadow:0 8px 20px -10px rgba(20,45,78,.55)}
+.cmh .h-b-n{background:var(--navy);color:#fff;box-shadow:0 8px 20px -10px rgba(20,45,78,.55)}
+.cmh .h-b-o{background:transparent;color:var(--navy)}
+.cmh .h-b-big{min-height:60px;padding:0 28px;font-size:15px}
+.cmh .h-b-dl{flex-direction:column;gap:0;min-height:0;padding:11px 30px 12px;line-height:1.25;font-size:15px}
+.cmh .h-dl1{display:block;font-size:11px;font-weight:700;line-height:1.5}
+.cmh .h-dl2{display:block;font-size:15px;font-weight:900;line-height:1.5}
+.cmh .h-b small{display:block;font-size:11px;font-weight:700;line-height:1.5;opacity:1}
+.cmh .h-b .h-arw{font-family:var(--en);font-weight:800}
+.cmh .h-b-s{min-height:0;padding:7px 18px 8px;font-size:12.5px;line-height:1.4}
+.cmh .h-about{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.cmh .h-about .h-catch{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);font-weight:700;line-height:1.6;margin-bottom:22px}
+.cmh .h-about p.h-t{color:#33465f}
+.cmh .h-about .h-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cmh .h-about .h-ph{position:relative}
+.cmh .h-about .h-ph img{width:100%;aspect-ratio:4/3.2;object-fit:cover;border-radius:6px}
+.cmh .h-about .h-ph::after{content:"";position:absolute;right:-16px;bottom:-16px;width:46%;height:46%;background:var(--yellow);border-radius:6px;z-index:-1}
+.cmh .h-about .h-ph{z-index:0}
+@media (max-width:860px){.cmh .h-about{grid-template-columns:1fr;gap:40px}.cmh .h-about .h-ph::after{right:-8px;bottom:-8px}}
+.cmh .h-biz-main{display:grid;grid-template-columns:1.2fr 1fr;background:#fff;border-radius:8px;overflow:hidden;box-shadow:var(--lift);transition:box-shadow .2s}
+.cmh .h-biz-main:hover{box-shadow:var(--lift-h)}
+.cmh .h-biz-main .h-ph{min-height:340px}
+.cmh .h-biz-main .h-ph img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.cmh .h-biz-main .h-tx{padding:44px 44px 40px;display:flex;flex-direction:column}
+.cmh .h-biz-main .h-k{font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--cyan-ink)}
+.cmh .h-biz-main h3{font-size:clamp(22px,2.4vw,27px);font-weight:900;margin:8px 0 0}
+.cmh .h-rule{display:block;width:100%;height:1px;background:linear-gradient(90deg,var(--yellow) 0 48px,#e3eaf1 48px);margin:18px 0}
+.cmh .h-biz-main p{color:#33465f;font-size:15px}
+.cmh .h-biz-main .h-b{margin-top:auto;align-self:flex-start}
+.cmh .h-biz-main .h-tx>p+.h-b{margin-top:28px}
+.cmh .h-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.cmh .h-tile{position:relative;display:block;aspect-ratio:4/3.1;border-radius:8px;overflow:hidden;color:#fff;box-shadow:var(--lift)}
+.cmh .h-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cmh .h-tile:hover img{transform:scale(1.05)}
+.cmh .h-tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,32,57,.05) 10%,rgba(14,32,57,.55) 50%,rgba(14,32,57,.88) 100%)}
+.cmh .h-tile .h-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 22px 20px}
+.cmh .h-tile .h-k{font-family:var(--en);font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--yellow2)}
+.cmh .h-tile h3{font-size:20px;font-weight:900;margin:4px 0 6px}
+.cmh .h-tile p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.88)}
+.cmh .h-tile .h-b{margin-top:14px}
+.cmh .h-tiles .h-tile:nth-child(4),.cmh .h-tiles .h-tile:nth-child(5){aspect-ratio:16/8.4}
+.cmh .h-tiles .h-tile:nth-child(4){grid-column:span 1}
+.cmh .h-tiles.h-five{grid-template-columns:repeat(6,1fr)}
+.cmh .h-tiles.h-five .h-tile{grid-column:span 2}
+.cmh .h-tiles.h-five .h-tile:nth-child(4),.cmh .h-tiles.h-five .h-tile:nth-child(5){grid-column:span 3}
+@media (max-width:900px){.cmh .h-biz-main{grid-template-columns:1fr}.cmh .h-biz-main .h-ph{min-height:240px}.cmh .h-biz-main .h-tx{padding:28px 24px}.cmh .h-tiles.h-five{grid-template-columns:1fr 1fr}.cmh .h-tiles.h-five .h-tile,.cmh .h-tiles.h-five .h-tile:nth-child(4),.cmh .h-tiles.h-five .h-tile:nth-child(5){grid-column:span 1;aspect-ratio:4/4.2}}
+@media (max-width:560px){.cmh .h-tiles.h-five{grid-template-columns:1fr}.cmh .h-tiles.h-five .h-tile,.cmh .h-tiles.h-five .h-tile:nth-child(4),.cmh .h-tiles.h-five .h-tile:nth-child(5){aspect-ratio:4/3.3}}
+.cmh .h-news{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cmh .h-card{display:block;background:#fff;border-radius:6px;overflow:hidden;box-shadow:var(--lift);transition:box-shadow .2s,transform .2s}
+.cmh .h-card:hover{box-shadow:var(--lift-h);transform:translateY(-3px)}
+.cmh .h-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cmh .h-card .h-in{padding:20px 22px 24px}
+.cmh .h-card .h-meta{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--faint);font-family:var(--en);font-weight:700}
+.cmh .h-card .h-cat{font-family:var(--jp);color:var(--cyan-ink);font-weight:700}
+.cmh .h-card .h-cat::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-right:6px;vertical-align:1px}
+.cmh .h-card h3{font-size:15px;font-weight:700;line-height:1.7;margin-top:10px}
+.cmh .h-more{text-align:center;margin-top:44px}
+@media (max-width:860px){.cmh .h-news{grid-template-columns:1fr}.cmh .h-card{display:grid;grid-template-columns:140px 1fr}.cmh .h-card img{height:100%;aspect-ratio:auto}.cmh .h-card .h-in{padding:14px 16px}}
+@media (max-width:480px){.cmh .h-card{grid-template-columns:110px 1fr}.cmh .h-card h3{font-size:14px}}
+.cmh .h-tb{background:#12294a;color:#fff;padding:88px 0;overflow:hidden}
+.cmh .h-tb .h-wrap{display:grid;grid-template-columns:300px 1fr;gap:72px;align-items:center}
+.cmh .h-tb .h-cover img{width:100%;max-width:260px;margin:auto;border-radius:6px;transform:rotate(-4deg);box-shadow:0 30px 50px -18px rgba(0,0,0,.6)}
+.cmh .h-tb .h-k{font-family:var(--en);font-weight:800;font-size:13px;letter-spacing:.16em;color:var(--yellow)}
+.cmh .h-tb h2{font-size:clamp(26px,3.2vw,36px);font-weight:900;margin:10px 0 6px}
+.cmh .h-tb .h-catch{font-family:var(--serif);color:var(--yellow);font-size:19px;margin-bottom:18px}
+.cmh .h-tb ul{list-style:none;padding:0;margin:22px 0 32px;display:grid;gap:12px}
+.cmh .h-tb li{display:flex;gap:12px;font-size:15px;font-weight:500;color:rgba(255,255,255,.92)}
+.cmh .h-tb li i{flex:none;font-style:normal;font-family:var(--en);font-weight:800;color:var(--yellow);width:26px}
+.cmh .h-tb .h-ok{margin-top:14px;font-size:13px;color:rgba(255,255,255,.7);display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:860px){.cmh .h-tb .h-wrap{grid-template-columns:1fr;gap:36px}.cmh .h-tb .h-cover img{max-width:190px}}
+.cmh .h-co{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.cmh .h-co dl{margin:0}
+.cmh .h-co .h-row{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid #e3eaf1;font-size:15px}
+.cmh .h-co .h-row:first-child{border-top:2px solid var(--navy)}
+.cmh .h-co dt{font-weight:700;color:var(--muted);font-size:14px}
+.cmh .h-co dd{margin:0}
+.cmh .h-co .h-side p{color:#33465f;margin-bottom:28px}
+@media (max-width:860px){.cmh .h-co{grid-template-columns:1fr;gap:28px}.cmh .h-co .h-row{grid-template-columns:96px 1fr;gap:12px}}
+.cmh .h-ig-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.cmh .h-ig-h .h-hd{margin-bottom:0}
+.cmh .h-ig{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cmh .h-ig a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px}
+.cmh .h-ig img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cmh .h-ig a:hover img{transform:scale(1.06)}
+.cmh .h-ig-note{font-size:12px;color:var(--faint);margin-top:12px}
+@media (max-width:760px){.cmh .h-ig{grid-template-columns:repeat(3,1fr)}}
+.cmh .h-about .h-ph{overflow:visible}
+.cmh .h-biz-main .h-ph{position:relative;overflow:hidden}
+.cmh .h-biz-main .h-ph img{position:absolute;inset:0}
+.cmh .h-about .h-logo-ph::after{display:none}
+.cmh .h-about .h-logo-ph{background:#fff;border-radius:6px;box-shadow:var(--lift);aspect-ratio:4/3;display:grid;place-items:center;padding:12%}
+.cmh .h-about .h-logo-ph img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
+.cmh .h-biz-main .h-logo-panel{display:grid;place-items:center;background:radial-gradient(90% 90% at 30% 20%,#fff 0%,var(--mist) 100%);padding:48px}
+.cmh .h-biz-main .h-logo-panel img{position:static;width:min(100%,440px);height:auto;object-fit:contain}
+.cmh .h-tile.h-logo-tile{background:radial-gradient(90% 90% at 30% 20%,#fff 0%,var(--mist) 100%);color:var(--ink)}
+.cmh .h-tile.h-logo-tile::before{display:none}
+.cmh .h-tile.h-logo-tile img.h-tl{position:absolute;right:5%;left:auto;top:50%;width:auto;height:76%;aspect-ratio:1;bottom:auto;transform:translateY(-50%);object-fit:contain;filter:drop-shadow(0 14px 18px rgba(20,45,78,.22))}
+.cmh .h-tile.h-logo-tile:hover img.h-tl{transform:translateY(-50%) scale(1.04)}
+.cmh .h-tile.h-logo-tile .h-in{right:auto;max-width:56%}
+@media (max-width:860px){.cmh .h-tile.h-logo-tile img.h-tl{inset:18px auto auto 50%;right:auto;top:18px;height:auto;width:96px;transform:translateX(-50%)}.cmh .h-tile.h-logo-tile:hover img.h-tl{transform:translateX(-50%) scale(1.04)}.cmh .h-tile.h-logo-tile .h-in{max-width:none;right:0}}
+.cmh .h-tile.h-logo-tile .h-k{color:var(--cyan-ink)}
+.cmh .h-tile.h-logo-tile p{color:var(--muted)}
+.cmh .h-wave{line-height:0;background:#fff;margin:-1px 0}
+.cmh .h-wave svg{display:block;width:100%;height:clamp(56px,9vw,130px)}
+.cmh .h-wave.h-to-mist{background:#fff}
+.cmh .h-wave.h-flip svg{transform:scaleX(-1)}
+.cmh .h-wave.h-on-mist{background:var(--mist)}
+.cmh .h-wave.h-on-navy{background:#0e2039}
+.cmh .h-mist-bg{background:var(--mist)}
+.cmh section.h-s{position:relative;overflow:hidden;padding:56px 0 104px}
+.cmh section.h-s:first-of-type{padding-top:88px}
+.cmh section.h-s[data-ghost]::before{content:attr(data-ghost);position:absolute;right:-1vw;top:14px;font-family:var(--en);font-weight:800;font-size:clamp(84px,13vw,190px);line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(20,45,78,.075);pointer-events:none;white-space:nowrap}
+.cmh section.h-s>.h-wrap{position:relative;z-index:1}
+.cmh .h-hd{display:flex;flex-direction:column;margin-bottom:44px}
+.cmh .h-hd .h-en{order:-1;display:flex;align-items:center;gap:12px;padding-left:0;margin:0 0 12px;font-size:13px;letter-spacing:.2em;color:var(--cyan-ink)}
+.cmh .h-hd .h-en::before{content:"";width:32px;height:3px;border-radius:2px;background:var(--yellow)}
+.cmh .h-hd h2{display:inline-block;align-self:flex-start;padding-left:0;font-size:clamp(28px,3.4vw,38px);line-height:1.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7 C25 3 60 9 99 4' stroke='%23f2c94c' stroke-width='6' fill='none' stroke-linecap='round' opacity='.9'/%3E%3C/svg%3E") no-repeat left 96%/100% .34em}
+.cmh .h-hd h2::before{display:none}
+.cmh .h-hd p{margin-top:20px}
+.cmh .h-wave{line-height:0;margin:-2px 0;position:relative;z-index:2;overflow:hidden}
+.cmh .h-wave svg{margin-bottom:-1px}
+.cmh .h-wave svg{display:block;width:100%;height:clamp(48px,7vw,100px)}
+.cmh .h-wave.h-flip svg{transform:scaleX(-1)}
+.cmh .h-tile,.cmh .h-card,.cmh .h-biz-main,.cmh .h-about .h-logo-ph{border-radius:10px}
+.cmh .h-tile,.cmh .h-card,.cmh .h-biz-main{box-shadow:0 18px 38px -22px rgba(20,45,78,.35),0 2px 6px -2px rgba(20,45,78,.1)}
+.cmh .h-card,.cmh .h-biz-main{border:1px solid rgba(20,45,78,.06)}
+.cmh .h-tb{padding-top:40px}
+@media (max-width:860px){.cmh section.h-s{padding:40px 0 72px}}
+.cmh .h-tile:not(.h-logo-tile) img{filter:saturate(.82) contrast(1.04) brightness(1.06)}
+.cmh .h-tile:not(.h-logo-tile)::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,45,78,.42),rgba(20,45,78,.22));mix-blend-mode:multiply;pointer-events:none}
+.cmh .h-tile:not(.h-logo-tile)::before{z-index:1;background:linear-gradient(180deg,rgba(14,32,57,.12) 0%,rgba(14,32,57,.5) 48%,rgba(14,32,57,.92) 100%)}
+.cmh .h-tile.h-logo-tile{background:radial-gradient(80% 120% at 80% 40%,#1e4272 0%,#142d4e 55%,#0e2039 100%);color:#fff}
+.cmh .h-tile.h-logo-tile .h-k{color:var(--yellow2)}
+.cmh .h-tile.h-logo-tile p{color:rgba(255,255,255,.88)}
+.cmh .h-tile.h-logo-tile img.h-tl{filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
+.cmh .h-tile.h-logo-tile .h-b{box-shadow:none}
+</style>
+<div class="cmh">
+<section class="h-s" data-ghost="ABOUT">
+  <div class="h-wrap h-about">
+    <div>
+      <div class="h-hd"><h2>チアーズメイトとは</h2><span class="h-en">ABOUT US</span></div>
+      <p class="h-catch">世界中に、乾杯する仲間を作る。</p>
+      <p class="h-t">Cheers（乾杯）と mate（仲間）。チアーズメイト株式会社は、英語×貿易×フリーランスの実践型アカデミーの運営を中心に、キャリア支援・貿易・英語教育の事業を通じて、日本でも海外でも一緒に乾杯できる仲間を世界中に増やしています。</p>
+      <div class="h-links">
+        <a class="h-b h-b-o" href="/about">チアーズメイトとは</a>
+      </div>
+    </div>
+    <div class="h-ph h-logo-ph"><img src="@@logo-cm.png@@" alt="自信と新しい選択肢を届ける チアーズメイト"></div>
+  </div>
+</section>
+
+<div class="h-wave" style="background:#fff" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#142d4e" d="M0 96C300 94 700 36 1150 20C1300 16 1400 20 1440 24L1440 140L0 140Z"/><path fill="#3f93cf" d="M0 106C300 104 700 46 1150 30C1300 26 1400 30 1440 34L1440 140L0 140Z"/><path fill="#f2c94c" d="M0 116C300 114 700 56 1150 40C1300 36 1400 40 1440 44L1440 140L0 140Z"/><path fill="#eef6fb" d="M0 128C300 126 700 68 1150 52C1300 48 1400 52 1440 56L1440 140L0 140Z"/></svg></div>
+<section class="h-s h-mist-bg" id="biz" data-ghost="BUSINESS">
+  <div class="h-wrap">
+    <div class="h-hd"><h2>事業内容</h2><span class="h-en">OUR BUSINESS</span><p>英語×貿易×フリーランスを軸に、6つの事業を運営しています。</p></div>
+
+    <a class="h-biz-main" href="/academy">
+      <div class="h-ph h-logo-panel"><img src="@@logo-academy.png@@" alt="Global Freelance Academy Cheers mate"></div>
+      <div class="h-tx">
+        <span class="h-k">GLOBAL FREELANCE ACADEMY</span>
+        <h3>グローバルフリーランスアカデミー</h3>
+        <span class="h-rule"></span>
+        <p>英語×貿易×フリーランスをひとつの環境で学び、実践し、収入と実績に変える1年間のアカデミー。日本の商品を世界に届けながら、海外と繋がる働き方を実現します。</p>
+        <span class="h-b h-b-y">アカデミーを見る</span>
+      </div>
+    </a>
+
+    <div class="h-tiles h-five">
+      <a class="h-tile" href="/academy"><img src="@@matcha.jpg@@" alt="抹茶" style="object-position:center 60%"><div class="h-in"><span class="h-k">TRADE</span><h3>貿易事業</h3><p>抹茶など日本のローカル商品を、海外のカフェや企業へ。</p><span class="h-b h-b-y h-b-s">詳しく見る</span></div></a>
+      <a class="h-tile" href="/academy"><img src="@@english.jpg@@" alt="オンラインで英語を学ぶ女性" style="object-position:center 30%"><div class="h-in"><span class="h-k">ENGLISH EDUCATION</span><h3>英語教育事業</h3><p>仕事で使える英語を、毎月のレベルチェックで数値化しながら。</p><span class="h-b h-b-y h-b-s">詳しく見る</span></div></a>
+      <a class="h-tile" href="/blog"><img src="@@event.jpg@@" alt="Meetupの集合写真" style="object-position:center 40%"><div class="h-in"><span class="h-k">COMMUNITY</span><h3>イベント・コミュニティ事業</h3><p>福岡・東京のMeetupやオフ会、Discordのオンラインコミュニティ。</p><span class="h-b h-b-y h-b-s">活動レポートを見る</span></div></a>
+      <a class="h-tile h-logo-tile" href="https://www.tabi-carry.com/" target="_blank" rel="noopener"><img class="h-tl" src="@@logo-tabicari.png@@" alt="旅キャリ"><div class="h-in"><span class="h-k">CAREER SUPPORT</span><h3>旅好き専門のキャリア支援「旅キャリ」</h3><p>「海外旅行を、仕事に変える。」</p><span class="h-b h-b-y h-b-s">tabi-carry.com</span></div></a>
+      <a class="h-tile" href="/media"><img src="@@conference.jpg@@" alt="" style="object-position:center 55%"><div class="h-in"><span class="h-k">TRANSLATION</span><h3>翻訳・通訳事業</h3><p>G20 YEA のWebサイト翻訳・通訳、テレビ番組の通訳、自治体のインバウンド事業など。</p><span class="h-b h-b-y h-b-s">実績を見る</span></div></a>
+    </div>
+  </div>
+</section>
+
+<div class="h-wave h-flip" style="background:#eef6fb" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#142d4e" d="M0 96C300 94 700 36 1150 20C1300 16 1400 20 1440 24L1440 140L0 140Z"/><path fill="#3f93cf" d="M0 106C300 104 700 46 1150 30C1300 26 1400 30 1440 34L1440 140L0 140Z"/><path fill="#f2c94c" d="M0 116C300 114 700 56 1150 40C1300 36 1400 40 1440 44L1440 140L0 140Z"/><path fill="#fff" d="M0 128C300 126 700 68 1150 52C1300 48 1400 52 1440 56L1440 140L0 140Z"/></svg></div>
+<section class="h-s" data-ghost="NEWS">
+  <div class="h-wrap">
+    <div class="h-hd"><h2>最新情報</h2><span class="h-en">NEWS</span></div>
+    <div class="h-news"><?php
+$cm_news = new WP_Query(array('post_type' => 'post', 'posts_per_page' => 3, 'ignore_sticky_posts' => true));
+if ($cm_news->have_posts()) { while ($cm_news->have_posts()) { $cm_news->the_post(); cm_post_card(); } wp_reset_postdata(); }
+else { echo '<p>記事はまだありません。</p>'; }
+?></div>
+    <div class="h-more"><a class="h-b h-b-o" href="/blog">コラム・お知らせ一覧へ</a></div>
+  </div>
+</section>
+
+<div class="h-wave" style="background:#fff" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#142d4e" d="M0 96C300 94 700 36 1150 20C1300 16 1400 20 1440 24L1440 140L0 140Z"/><path fill="#3f93cf" d="M0 106C300 104 700 46 1150 30C1300 26 1400 30 1440 34L1440 140L0 140Z"/><path fill="#f2c94c" d="M0 116C300 114 700 56 1150 40C1300 36 1400 40 1440 44L1440 140L0 140Z"/><path fill="#12294a" d="M0 128C300 126 700 68 1150 52C1300 48 1400 52 1440 56L1440 140L0 140Z"/></svg></div>
+<section class="h-tb" id="tb" style="padding-top:64px">
+  <div class="h-wrap">
+    <div class="h-cover"><img src="<?php echo esc_url($cm_img); ?>/textbook_cover.jpg" alt="グローバルフリーランスの教科書 表紙"></div>
+    <div>
+      <div class="h-k">FREE TEXTBOOK</div>
+      <h2>グローバルフリーランスの教科書</h2>
+      <p class="h-catch">英語を使って、世界を旅するように働く。</p>
+      <p style="color:rgba(255,255,255,.8);font-size:15px">アカデミーに興味のある方へ。世界とつながる働き方の全体像を1冊にまとめた無料の教科書です。</p>
+      <ul>
+        <li><i>01</i>グローバルフリーランスって、なんなの？「ふつうのフリーランス」との違い</li>
+        <li><i>02</i>手に入る「4つの自由」（お金・時間・場所・精神）と、なぜ「今」なのか</li>
+        <li><i>03</i>理想を実現する2つのステップ：仕事で使える英語 × 英語を使った仕事の経験（貿易）</li>
+        <li><i>04</i>ひとりでは無理だった3つの落とし穴と、「続けられる仕組み」</li>
+      </ul>
+      <a class="h-b h-b-y h-b-dl" href="https://hey.hey-shuhey.com/p/OrcS81pJlgmg?ftid=XRfA5jcG0Hwb" target="_blank" rel="noopener"><span class="h-dl1">グローバルフリーランスの教科書</span><span class="h-dl2">無料ダウンロード</span></a>
+      <div class="h-ok"><span>✓ 無料</span><span>✓ LINEですぐ届く</span><span>✓ しつこい勧誘なし</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="h-wave h-flip" style="background:#12294a" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#142d4e" d="M0 96C300 94 700 36 1150 20C1300 16 1400 20 1440 24L1440 140L0 140Z"/><path fill="#3f93cf" d="M0 106C300 104 700 46 1150 30C1300 26 1400 30 1440 34L1440 140L0 140Z"/><path fill="#f2c94c" d="M0 116C300 114 700 56 1150 40C1300 36 1400 40 1440 44L1440 140L0 140Z"/><path fill="#fff" d="M0 128C300 126 700 68 1150 52C1300 48 1400 52 1440 56L1440 140L0 140Z"/></svg></div>
+<section class="h-s" data-ghost="COMPANY">
+  <div class="h-wrap h-co">
+    <div class="h-side">
+      <div class="h-hd"><h2>会社情報</h2><span class="h-en">COMPANY</span></div>
+      <p>福岡・大名の英語スクールとして始まり、いまは英語×貿易×フリーランスのアカデミーを軸に、キャリア支援・貿易・翻訳・コミュニティの事業を運営しています。</p>
+      <a class="h-b h-b-o" href="/company">会社概要を見る</a>
+    </div>
+    <dl>
+      <div class="h-row"><dt>会社名</dt><dd>チアーズメイト株式会社（Cheers mate Inc.）</dd></div>
+      <div class="h-row"><dt>代表取締役</dt><dd>菊地 祐輔</dd></div>
+      <div class="h-row"><dt>設立</dt><dd>2019年3月29日</dd></div>
+      <div class="h-row"><dt>所在地</dt><dd>〒810-0041 福岡県福岡市中央区大名2-2-7 大名センタービル8階<br><span style="color:var(--muted);font-size:13px">地下鉄 赤坂駅より徒歩約3分</span></dd></div>
+      <div class="h-row"><dt>事業内容</dt><dd>グローバルフリーランスアカデミーの運営／キャリア支援事業（旅キャリ）／英語教育事業／翻訳・通訳事業／イベント・コミュニティ事業／貿易事業</dd></div>
+      <div class="h-row"><dt>お問い合わせ</dt><dd>092-600-4727／info@cheersmate11.com</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="h-wave" style="background:#fff" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path fill="#142d4e" d="M0 96C300 94 700 36 1150 20C1300 16 1400 20 1440 24L1440 140L0 140Z"/><path fill="#3f93cf" d="M0 106C300 104 700 46 1150 30C1300 26 1400 30 1440 34L1440 140L0 140Z"/><path fill="#f2c94c" d="M0 116C300 114 700 56 1150 40C1300 36 1400 40 1440 44L1440 140L0 140Z"/><path fill="#eef6fb" d="M0 128C300 126 700 68 1150 52C1300 48 1400 52 1440 56L1440 140L0 140Z"/></svg></div>
+<section class="h-s h-mist-bg" data-ghost="INSTAGRAM">
+  <div class="h-wrap">
+    <div class="h-ig-h">
+      <div class="h-hd"><h2>Instagram</h2><span class="h-en">@CHEERSMATE_GLOBALFREELANCE</span></div>
+      <a class="h-b h-b-n" href="https://www.instagram.com/cheersmate_globalfreelance/" target="_blank" rel="noopener">フォローする</a>
+    </div>
+    <div class="h-igwrap"><?php echo do_shortcode( '[instagram-feed feed=1]' ); ?></div>
+  </div>
+</section>
+</div>
