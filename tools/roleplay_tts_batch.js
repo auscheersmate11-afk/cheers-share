@@ -21,7 +21,7 @@ const req = (u, o) => fetch(API + u, { ...o, headers: { 'content-type': 'applica
       if (have.has(h)) { continue; }
       if (requests.length >= +(process.env.LIMIT || 250)) { break; }
       const [acc, g] = c.vk.split('-');
-      requests.push({ metadata: { key: h }, request: { contents: [{ parts: [{ text: STYLE[c.who](ACCENT[acc]) + '\n' + c.text }] }],
+      requests.push({ metadata: { key: h }, request: { contents: [{ parts: [{ text: (c.style ? c.style.replace('{ACCENT}', ACCENT[acc]) : STYLE[c.who](ACCENT[acc])) + '\n' + c.text }] }],
         generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE[c.who + '-' + g] } } } } } });
     }
     const j = await req(`models/${MODEL}:batchGenerateContent`, { method: 'POST', body: JSON.stringify({ batch: { display_name: 'roleplay-tts', input_config: { requests: { requests } } } }) });
@@ -33,7 +33,7 @@ const req = (u, o) => fetch(API + u, { ...o, headers: { 'content-type': 'applica
   const st = j.metadata?.state || j.state; console.log(st, JSON.stringify(j.metadata?.batchStats || {}));
   if (mode !== 'collect' || !/SUCCEEDED/.test(st)) { return; }
   const responses = j.response?.inlinedResponses?.inlinedResponses || j.metadata?.output?.inlinedResponses?.inlinedResponses || [];
-  const pageKey = crypto.createHash('sha256').update('cm-share:matcha-roleplay:' + process.env.PAGE_KEY).digest();
+  const pageKey = crypto.createHash('sha256').update('cm-share:' + (process.env.FOLDER || 'matcha-roleplay') + ':' + process.env.PAGE_KEY).digest();
   fs.mkdirSync(outDir, { recursive: true });
   const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : [];
   const have = new Set(manifest); let ok = 0, bad = [];
